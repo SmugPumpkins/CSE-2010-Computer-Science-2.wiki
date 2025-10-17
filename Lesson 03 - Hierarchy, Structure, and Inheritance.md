@@ -75,23 +75,42 @@ Structure diagrams help programmers:
 
 ### Example
 
-Imagine a program that manages a school’s students:
+
+Here’s your example reworked to illustrate **inheritance in a video game context** — specifically how **scenes and scripts in Godot** often share functionality by inheriting from parent modules or base classes.
+
+---
+
+### Example – Inheritance in a Video Game (Godot)
+
+Imagine a simple **2D platformer game** where multiple game objects share common behaviors:
 
 ```
-School Management System
+Game Object System
 │
-├── Student Module
-│   ├── Add Student
-│   └── Remove Student
-│
-├── Teacher Module
-│   ├── Add Teacher
-│   └── Assign Class
-│
-└── Report Module
-    ├── Attendance Report
-    └── Grade Report
+└── BaseEntity (Parent Class)
+    ├── Properties: position, velocity, sprite, health
+    ├── Methods: move(), take_damage(), play_animation(), die(), attack()
+    │
+    ├── Player (inherits from BaseEntity)
+    │   ├── Additional Properties: level, score
+    │   └── Additional Methods: jump(), use_item()
+    │
+    └── Enemy (inherits from BaseEntity)
+        ├── Additional Properties: patrol_range, damage, xp
+        └── Additional Methods: chase_player()
 ```
+
+
+
+
+
+Inheritance allows every object (Player, Enemy, Item) to:
+
+* **Reuse shared properties and methods** from `BaseEntity`.
+* **Add or override** behaviors as needed.
+* **Simplify maintenance** — if you update movement logic in `BaseEntity`, it automatically applies to all derived objects.
+
+
 
 Each level shows how parts of the system depend on or are contained within others.
 
