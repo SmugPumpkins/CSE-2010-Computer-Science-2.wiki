@@ -1,0 +1,172 @@
+# Hierarchy, Structure, and Inheritance
+
+# Hierarchy and Inheritance
+
+In programming, **hierarchy** refers to how elements such as classes, modules, or objects are organized in levels, where higher levels can influence or pass traits to lower ones. **Inheritance** is the mechanism that allows child elements to inherit properties and behaviors from parent elements.
+
+### Parent and Child Relationships
+
+In object-oriented programming (OOP), classes are often arranged in parent–child relationships:
+
+* A **parent class** (also called a base or superclass) defines general traits or methods.
+* A **child class** (also called a subclass) inherits these traits but can modify or add new ones.
+
+
+**Pseudocode: Inheritance Example**
+
+``` pgsql
+CLASS Animal
+    METHOD speak
+        DISPLAY "This animal makes a sound."
+
+CLASS Dog INHERITS FROM Animal
+    METHOD speak
+        DISPLAY "The dog barks."
+
+CREATE a AS NEW Animal
+CALL a.speak
+
+CREATE d AS NEW Dog
+CALL d.speak
+```
+
+
+Here, `Dog` inherits from `Animal`, but it overrides the `speak()` method to provide a specific behavior.
+
+### Real-World Analogy
+
+Inheritance is similar to family traits:
+
+* A parent might pass down eye color or height to their child.
+* The child might still have unique features that make them different.
+
+In software, this means a subclass gets all the functionality of its parent class but can specialize or expand on it.
+
+---
+
+# Structure Diagrams
+
+A **structure diagram** visually shows the relationships and hierarchy between components of a program. It’s a key tool in **modular and structured programming**.
+
+### Purpose
+
+Structure diagrams help programmers:
+
+* Plan how different modules interact.
+* Understand program hierarchy.
+* Identify how control and data flow between components.
+
+### Example
+
+Imagine a program that manages a school’s students:
+
+```
+School Management System
+│
+├── Student Module
+│   ├── Add Student
+│   └── Remove Student
+│
+├── Teacher Module
+│   ├── Add Teacher
+│   └── Assign Class
+│
+└── Report Module
+    ├── Attendance Report
+    └── Grade Report
+```
+
+Each level shows how parts of the system depend on or are contained within others.
+
+---
+
+# Warnier/Orr Diagrams
+
+A **Warnier/Orr Diagram** is another way to represent hierarchy, focusing on data and control flow. It emphasizes **structure** and **modularity** using indentation and nesting.
+
+### Features
+
+* Shows **sequence**, **selection**, and **repetition** clearly.
+* Represents the **logical structure** of a program.
+
+### Example
+
+A simplified Warnier/Orr diagram for processing student grades:
+
+```
+Process Grades
+ ├── Input Student Data
+ ├── For each Student
+ │     ├── Calculate Average
+ │     └── Assign Grade
+ └── Output Grade Report
+```
+
+These diagrams were key tools before modern UML and remain useful for understanding structured programming logic.
+
+---
+
+# Hierarchy in Godot
+
+Godot Engine organizes everything into a **scene tree**, a hierarchical structure of **nodes**.
+
+* Each **scene** is a collection of nodes.
+* Each **node** can have **child nodes**, creating a tree-like structure.
+
+Example hierarchy in a Godot 2D game:
+
+```
+Player (KinematicBody2D)
+├── Sprite
+├── CollisionShape2D
+└── Camera2D
+```
+
+### Parent–Child Relationships in Godot
+
+* **Parent nodes** manage or influence their **children**.
+* **Child nodes** inherit transformations and properties (like position, rotation, visibility) from their parent.
+* Removing a parent node removes all its children.
+
+This structure lets developers design modular, reusable game objects.
+
+---
+
+# Scene Structure
+
+In Godot, a **scene** is a reusable building block that can represent a character, object, or entire level. Each scene can be saved, edited, and reused in other scenes.
+
+For example:
+
+* A “Player” scene might contain all nodes that define the player character.
+* A “Level” scene might include multiple enemy and object scenes as instances.
+
+This makes it easy to build large projects using smaller, reusable pieces.
+
+---
+
+# Nodes and Child Nodes
+
+Nodes in Godot gain functionality by adding **child nodes**. Each node serves a specific purpose:
+
+* A `Sprite` node adds an image.
+* A `CollisionShape2D` adds physics interaction.
+* A `Script` attached to a node adds custom behavior.
+
+Example:
+
+```
+Enemy (Node2D)
+├── Sprite
+├── CollisionShape2D
+└── AnimationPlayer
+```
+
+Here:
+
+* The parent `Enemy` node defines position and movement.
+* The `Sprite` displays the image.
+* The `CollisionShape2D` defines physical boundaries.
+* The `AnimationPlayer` controls animations.
+
+This modular structure aligns with hierarchical programming principles: each node builds upon its parent, inheriting traits and expanding functionality.
