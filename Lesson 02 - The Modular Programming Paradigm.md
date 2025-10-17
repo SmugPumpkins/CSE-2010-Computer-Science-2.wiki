@@ -21,26 +21,20 @@ It aims to make programs easier to read, test, and maintain by avoiding the use 
 **Example**
 
 ``` sql
-BEGIN
-    SET total TO 0
-    SET count TO 0
+MAIN PROGRAM
+    numbers ← [5, 10, 15]
 
-    LOOP FOREVER
-        DISPLAY "Enter a number (or 'x' to stop): "
-        GET num
+    total ← 0
+    count ← COUNT of numbers
 
-        IF num = 'x' THEN
-            EXIT LOOP
-        ENDIF
-
-        total ← total + CONVERT num TO float
-        count ← count + 1
-    ENDLOOP
+    FOR each num IN numbers DO
+        total ← total + num
+    ENDFOR
 
     average ← total / count
-    DISPLAY "Average: ", average
-END
 
+    DISPLAY "Average:", average
+END PROGRAM
 ```
 
 ---
@@ -70,23 +64,11 @@ END MODULE
 MAIN PROGRAM
     IMPORT calculate_average FROM math_utils
 
-    CREATE empty LIST called data
+    numbers ← [5, 10, 15]
+    average ← calculate_average(numbers)
 
-    LOOP FOREVER
-        DISPLAY "Enter a number (or 'x' to stop): "
-        GET num
-
-        IF num = 'x' THEN
-            EXIT LOOP
-        ENDIF
-
-        APPEND CONVERT num TO float TO data
-    ENDLOOP
-
-    average ← calculate_average(data)
-    DISPLAY "Average: ", average
+    DISPLAY "Average:", average
 END PROGRAM
-
 ```
 
 **Similarities**
@@ -139,10 +121,6 @@ An **iterative** approach revisits each stage of development repeatedly, while a
 3. Add features step by step, testing at each stage.
 
 This ensures continuous improvement and early detection of design flaws.
-
----
-
-Here’s that same **System Development Life Cycle (SDLC) Analysis Step using Modular Approaches**, but re-imagined for the **original *Super Mario Bros.* (NES, 1985)**:
 
 ---
 

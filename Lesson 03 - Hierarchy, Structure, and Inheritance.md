@@ -12,28 +12,45 @@ In object-oriented programming (OOP), classes are often arranged in parent–chi
 * A **child class** (also called a subclass) inherits these traits but can modify or add new ones.
 
 
-**Pseudocode: Inheritance Example**
+**Inheritance Example**
 
-``` pgsql
+``` sql
 CLASS Animal
-    METHOD speak
-        DISPLAY "This animal makes a sound."
+    PROPERTY name
+    PROPERTY age
+
+    METHOD describe
+        DISPLAY name + " is " + age + " years old."
+    END METHOD
+
+    METHOD move
+        DISPLAY name + " moves around."
+    END METHOD
+END CLASS
+
 
 CLASS Dog INHERITS FROM Animal
-    METHOD speak
-        DISPLAY "The dog barks."
+    METHOD fetch
+        DISPLAY name + " fetches the ball."
+    END METHOD
+END CLASS
 
-CREATE a AS NEW Animal
-CALL a.speak
 
 CREATE d AS NEW Dog
-CALL d.speak
+SET d.name ← "Rex"
+SET d.age ← 3
+
+CALL d.describe      // Inherited from Animal
+CALL d.move          // Inherited from Animal
+CALL d.fetch         // Defined in Dog
 ```
 
+* `Dog` automatically inherits **properties** (`name`, `age`) and **methods** (`describe`, `move`) from `Animal`.
+* You don’t need to rewrite those behaviors in `Dog`; you can just **add new abilities** (like `fetch`).
+* This demonstrates how inheritance **simplifies code** by promoting reuse and reducing duplication.
 
-Here, `Dog` inherits from `Animal`, but it overrides the `speak()` method to provide a specific behavior.
 
-### Real-World Analogy
+**Real-World Analogy**
 
 Inheritance is similar to family traits:
 
